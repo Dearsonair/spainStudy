@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review DS Espagnol - Check List</title>
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #FdfcF5; /* Fond crème */
+            --primary-green: #4A6C5A; /* Vert sauge foncé */
+            --light-green: #A3C9A8; /* Vert sauge clair */
+            --accent-peach: #EBCfb2; /* Pêche doux */
+            --text-color: #2D3E36; /* Texte sombre */
+            --card-bg: #F4F1EA;
+            --white: #ffffff;
+            --shadow: 0 10px 20px rgba(74, 108, 90, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            background-image: radial-gradient(#4A6C5A 0.5px, transparent 0.5px);
+            background-size: 20px 20px; /* Petit effet pointillé subtil */
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Patrick Hand', cursive; /* Style manuscrit */
+            color: var(--primary-green);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* HEADER */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 20px;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--light-green);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* DÉCO FEUILLES (CSS pur) */
+        .leaf-icon {
+            position: absolute;
+            color: var(--light-green);
+            opacity: 0.3;
+            font-size: 5rem;
+            z-index: 0;
+        }
+        .leaf-1 { top: -10px; left: -10px; transform: rotate(-45deg); }
+        .leaf-2 { bottom: -10px; right: -10px; transform: rotate(135deg); }
+
+        /* SECTIONS */
+        section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60%;
+            height: 3px;
+            background-color: var(--accent-peach);
+            margin: 5px auto 0;
+            border-radius: 2px;
+        }
+
+        /* FLASHCARDS GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* FLIP CARD STYLE */
+        .flip-card {
+            background-color: transparent;
+            height: 250px; /* Hauteur fixe */
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            box-shadow: var(--shadow);
+            border-radius: 15px;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            border: 2px solid var(--accent-peach);
+        }
+
+        .flip-card-front {
+            background-color: var(--primary-green);
+            color: var(--white);
+        }
+
+        .flip-card-front h3 {
+            color: var(--white);
+            font-size: 1.8rem;
+        }
+
+        .flip-card-front span {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .flip-card-back {
+            background-color: var(--white);
+            color: var(--text-color);
+            transform: rotateY(180deg);
+            overflow-y: auto; /* Au cas où le texte est long */
+        }
+
+        .flip-card-back ul {
+            text-align: left;
+            list-style: none;
+            width: 100%;
+        }
+        .flip-card-back li {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 2px;
+        }
+        .flip-card-back strong {
+            color: var(--primary-green);
+        }
+
+        /* VERBES USUELS (Slider Style) */
+        .verb-container {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            border-left: 10px solid var(--accent-peach);
+        }
+        .verb-display {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 20px 0;
+            min-height: 60px;
+            color: var(--primary-green);
+        }
+        .verb-controls button {
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.2rem;
+            transition: transform 0.2s;
+        }
+        .verb-controls button:hover {
+            transform: scale(1.05);
+            background: #3a5547;
+        }
+
+        /* QUIZ SECTION */
+        .quiz-container {
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            padding: 40px;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            border-top: 10px solid var(--primary-green);
+        }
+
+        .question-box {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .input-group input {
+            padding: 15px;
+            width: 70%;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary-green);
+        }
+
+        .quiz-btn {
+            padding: 15px 30px;
+            background-color: var(--accent-peach);
+            color: var(--text-color);
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .quiz-btn:hover {
+            background-color: #dcb392;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+            text-align: left;
+            animation: fadeIn 0.5s;
+        }
+
+        .feedback.correct {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .feedback.incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .explanation {
+            font-size: 0.9rem;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            padding: 20px;
+            color: #888;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.2rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            header h1 { font-size: 2.5rem; }
+            .input-group input { width: 100%; margin-bottom: 10px; }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <span class="leaf-icon leaf-1">🌿</span>
+        <span class="leaf-icon leaf-2">🍃</span>
+        <h1>Check List del DS</h1>
+        <p>Révision Interactive Espagnol • Ser/Estar • Conditionnel • Subjonctif</p>
+    </header>
+
+    <section id="flashcards">
+        <h2 class="section-title">Les Cartes Mémoire 🧠</h2>
+        <div class="grid">
+            
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <span>🤔</span>
+                        <h3>Ser vs Estar</h3>
+                        <p style="font-size: 0.8rem; opacity: 0.8;">(Clique pour retourner)</p>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>L'Essentiel</h3>
+                        <ul>
+                            <li><strong>SER (Essence) :</strong> Origine, Description, Heure, Profession.</li>
+                            <li><strong>ESTAR (État) :</strong> Lieu, Humeur, Action en cours, État civil.</li>
+                            <li><em>Soy francés</em> vs <em>Estoy en Francia</em></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <span>🧞</span>
+                        <h3>Conditionnel</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>Formation</h3>
+                        <p>Infinitif + ía, ías, ía, íamos, íais, ían.</p>
+                        <br>
+                        <strong>Irréguliers (Radical) :</strong>
+                        <ul>
+                            <li>Tener → Tendr-</li>
+                            <li>Hacer → Har-</li>
+                            <li>Decir → Dir-</li>
+                            <li>Poner → Pondr-</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <span>☝️</span>
+                        <h3>L'Obligation</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <ul>
+                            <li><strong>Personnelle :</strong><br> Tener que + Infinitif<br> Deber + Infinitif</li>
+                            <li><strong>Impersonnelle :</strong><br> Hay que + Infinitif</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <span>🎭</span>
+                        <h3>Le Subjonctif</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <p>Inverse la voyelle !</p>
+                        <ul>
+                            <li><strong>AR → E :</strong> (Hable, Hables...)</li>
+                            <li><strong>ER/IR → A :</strong> (Coma, Comas...)</li>
+                        </ul>
+                        <br>
+                        <p style="font-size:0.8rem">Irréguliers: <br><strong>Ser → Sea</strong> <br><strong>Estar → Esté</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <span>⚖️</span>
+                        <h3>Conjugaisons Spéciales</h3>
+                        <p>Cond. & Subj.</p>
+                    </div>
+                    <div class="flip-card-back">
+                        <div style="font-size: 0.85rem; width:100%">
+                            <strong>Conditionnel :</strong><br>
+                            Sería / Estaría<br><br>
+                            <strong>Subjonctif :</strong><br>
+                            Sea / Esté
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="verbs">
+        <h2 class="section-title">Verbes Usuels (Abrir - Entender) 📖</h2>
+        <div class="verb-container">
+            <p>Connais-tu la traduction et la particularité ?</p>
+            <div class="verb-display" id="verbDisplay">Chargement...</div>
+            <div class="verb-controls">
+                <button onclick="prevVerb()">⬅️ Précédent</button>
+                <button onclick="revealVerb()">👀 Révéler</button>
+                <button onclick="nextVerb()">Suivant ➡️</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="quiz">
+        <h2 class="section-title">Le Mini Quiz de la Mort 💀</h2>
+        <div class="quiz-container">
+            <div id="quiz-content">
+                <div class="question-box" id="question-text">Question ici</div>
+                <div class="input-group">
+                    <input type="text" id="user-answer" placeholder="Ta réponse ici..." autocomplete="off" onkeypress="handleEnter(event)">
+                </div>
+                <button class="quiz-btn" onclick="checkAnswer()">Vérifier</button>
+                
+                <div id="feedback" class="feedback"></div>
+            </div>
+            <div id="quiz-score" style="display:none;">
+                <h3>Quiz Terminé ! 🎉</h3>
+                <p id="final-score"></p>
+                <button class="quiz-btn" onclick="restartQuiz()">Recommencer</button>
+            </div>
+            <p style="margin-top:20px; font-size: 0.9rem; color:#888;">Question <span id="q-current">1</span> / <span id="q-total">5</span></p>
+        </div>
+    </section>
+
+    <footer>
+        <p>Bonne chance pour ton DS ! Tu vas gérer. ✨</p>
+        <p style="font-size: 0.8rem">Made with ❤️ by Gemini</p>
+    </footer>
+</div>
+
+<script>
+    /* --- DATA --- */
+    const verbs = [
+        { span: "Abrir", fr: "Ouvrir", note: "Participe passé : Abierto" },
+        { span: "Beber", fr: "Boire", note: "Régulier" },
+        { span: "Comer", fr: "Manger", note: "Régulier" },
+        { span: "Conocer", fr: "Connaître", note: "Yo conozco (Irrégulier 'Z')" },
+        { span: "Dar", fr: "Donner", note: "Yo doy" },
+        { span: "Decir", fr: "Dire", note: "Yo digo / P.P: Dicho / Cond: Diría" },
+        { span: "Dormir", fr: "Dormir", note: "O → UE (Duermo)" },
+        { span: "Entender", fr: "Comprendre", note: "E → IE (Entiendo)" }
+    ];
+
+    const questions = [
+        { 
+            q: "Traduis : 'Je dois étudier' (Obligation personnelle avec Tener)", 
+            a: ["tengo que estudiar"], 
+            why: "Tener (conjugué à je = tengo) + que + infinitif." 
+        },
+        { 
+            q: "Conjugue 'Ser' au subjonctif présent (Yo)", 
+            a: ["sea"], 
+            why: "Ser est irrégulier au subjonctif : sea, seas, sea..." 
+        },
+        { 
+            q: "Ser ou Estar ? : '___ cansado' (Fatigué)", 
+            a: ["estoy", "estar", "está", "están", "estamos", "estais"], 
+            why: "La fatigue est un état passager (physique), donc on utilise ESTAR." 
+        },
+        { 
+            q: "Conjugue 'Hacer' au conditionnel (Yo)", 
+            a: ["haría"], 
+            why: "Le radical de Hacer au futur/conditionnel change en HAR-." 
+        },
+        { 
+            q: "Traduis : 'Il faut écouter' (Impersonnel)", 
+            a: ["hay que escuchar"], 
+            why: "L'obligation impersonnelle se construit toujours avec 'Hay que' + infinitif." 
+        },
+        {
+            q: "Conjugue 'Estar' au subjonctif présent (Él/Ella)",
+            a: ["esté"],
+            why: "Attention à l'accent ! Esté (pour ne pas confondre avec 'este' démonstratif)."
+        }
+    ];
+
+    /* --- VERB LOGIC --- */
+    let currentVerbIndex = 0;
+    const verbDisplay = document.getElementById('verbDisplay');
+
+    function updateVerb() {
+        verbDisplay.innerHTML = `<span style="font-size:2rem">${verbs[currentVerbIndex].span}</span>`;
+        verbDisplay.style.color = "#4A6C5A";
+    }
+
+    function revealVerb() {
+        const v = verbs[currentVerbIndex];
+        verbDisplay.innerHTML = `<span style="font-size:2rem">${v.span}</span><br>= ${v.fr}<br><span style="font-size:0.9rem; color:#d98d68">(${v.note})</span>`;
+    }
+
+    function nextVerb() {
+        currentVerbIndex = (currentVerbIndex + 1) % verbs.length;
+        updateVerb();
+    }
+
+    function prevVerb() {
+        currentVerbIndex = (currentVerbIndex - 1 + verbs.length) % verbs.length;
+        updateVerb();
+    }
+
+    // Init verb
+    updateVerb();
+
+    /* --- QUIZ LOGIC --- */
+    let currentQIndex = 0;
+    let score = 0;
+    const qText = document.getElementById('question-text');
+    const qInput = document.getElementById('user-answer');
+    const feedback = document.getElementById('feedback');
+    const qCurrentSpan = document.getElementById('q-current');
+    const qTotalSpan = document.getElementById('q-total');
+    
+    // Mélanger les questions un peu
+    questions.sort(() => Math.random() - 0.5);
+    qTotalSpan.innerText = questions.length;
+
+    function loadQuestion() {
+        if (currentQIndex >= questions.length) {
+            showResults();
+            return;
+        }
+        qText.innerText = questions[currentQIndex].q;
+        qInput.value = "";
+        qInput.focus();
+        feedback.style.display = "none";
+        feedback.className = "feedback";
+        qCurrentSpan.innerText = currentQIndex + 1;
+    }
+
+    function handleEnter(e) {
+        if (e.key === 'Enter') checkAnswer();
+    }
+
+    function checkAnswer() {
+        if (feedback.style.display === "block") {
+            // Si le feedback est déjà affiché, le bouton sert à passer à la suite
+            currentQIndex++;
+            loadQuestion();
+            return;
+        }
+
+        const userAns = qInput.value.trim().toLowerCase();
+        const correctAnswers = questions[currentQIndex].a;
+        const explanation = questions[currentQIndex].why;
+
+        // Check if user answer is included in accepted answers
+        const isCorrect = correctAnswers.includes(userAns);
+        
+        feedback.style.display = "block";
+        
+        if (isCorrect) {
+        feedback.innerHTML = `<strong>✅ ¡Muy bien!</strong><br><div class="explanation">${explanation}</div>`;
+        feedback.classList.add('correct');
+        score++;
+        // Auto advance delay optional, but button click is safer
+        document.querySelector('.quiz-btn').innerText = "Question Suivante ➡️";
+        } else {
+        feedback.innerHTML = `<strong>❌ Aïe !</strong><br>La réponse était : <b>${correctAnswers[0]}</b>.<br><div class="explanation">${explanation}</div>`;
+        feedback.classList.add('incorrect');
+        document.querySelector('.quiz-btn').innerText = "Question Suivante ➡️";
+        }
+        }
+        
+        // Reset button text on new question
+        const originalLoad = loadQuestion;
+        loadQuestion = function() {
+        document.querySelector('.quiz-btn').innerText = "Vérifier";
+        originalLoad();
+        }
+        
+        function showResults() {
+        document.getElementById('quiz-content').style.display = "none";
+        document.getElementById('quiz-score').style.display = "block";
+        document.getElementById('final-score').innerHTML = `Tu as eu <strong>${score} sur ${questions.length}</strong> !`;
+        }
+        
+        function restartQuiz() {
+        currentQIndex = 0;
+        score = 0;
+        document.getElementById('quiz-content').style.display = "block";
+        document.getElementById('quiz-score').style.display = "none";
+        questions.sort(() => Math.random() - 0.5);
+        loadQuestion();
+        }
+        
+        // Start Quiz
+        loadQuestion();
+        
+        </script>
+        
+        </body>
+        </html>
